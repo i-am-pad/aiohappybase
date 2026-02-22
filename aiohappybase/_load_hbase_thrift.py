@@ -1,6 +1,7 @@
 """Load Hbase.thrift as the Hbase_thrift module using thriftpy2 on import."""
 
-from pkg_resources import resource_filename
+from importlib.resources import files, as_file
 import thriftpy2
 
-thriftpy2.load(resource_filename(__name__, 'Hbase.thrift'), 'Hbase_thrift')
+with as_file(files(__name__) / 'Hbase.thrift') as path:
+    thriftpy2.load(str(path), 'Hbase_thrift')
