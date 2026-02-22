@@ -3,7 +3,7 @@
 all: doc clean
 
 doc:
-	python setup.py build_sphinx
+	sphinx-build doc/ doc/build/html/
 	@echo
 	@echo Generated documentation: "file://"$$(readlink -f doc/build/html/index.html)
 	@echo
@@ -17,4 +17,4 @@ clean:
 	find . -name '*.py[co]' -delete
 
 dist: test
-	python setup.py sdist
+	python -m build
