@@ -14,15 +14,8 @@ from thriftpy2.thrift import TException
 
 from .connection import Connection
 
-try:
-    from asyncio import current_task
-except ImportError:  # < 3.7
-    current_task = aio.Task.current_task
-
-try:
-    from contextlib import asynccontextmanager
-except ImportError:  # < 3.7
-    from async_generator import asynccontextmanager
+from asyncio import current_task
+from contextlib import asynccontextmanager
 
 logger = logging.getLogger(__name__)
 
