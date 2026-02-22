@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools", "versioneer"]
+requires = ["setuptools>=64", "setuptools-scm>=8"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -43,7 +43,6 @@ junit_family = "xunit1"
 [tool.coverage.run]
 source = ["."]
 include = ["aiohappybase/*", "tests/*"]
-omit = ["aiohappybase/_version.py"]
 
 [tool.coverage.html]
 directory = "coverage/"
@@ -56,4 +55,5 @@ exclude_lines = [
     "pass",
 ]
 include = ["aiohappybase/*", "tests/*"]
-omit = ["aiohappybase/_version.py"]
+
+[tool.setuptools_scm]

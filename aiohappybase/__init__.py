@@ -20,6 +20,8 @@ from .table import Table
 from .batch import Batch
 from .pool import ConnectionPool, NoConnectionsAvailable
 
-from ._version import get_versions
-__version__ = get_versions()['version']
-del get_versions
+from importlib.metadata import version, PackageNotFoundError
+try:
+    __version__ = version('aiohappybase')
+except PackageNotFoundError:
+    __version__ = 'unknown'
